@@ -2016,200 +2016,11 @@ end
     local function retEmptyString()
       return ""
     end
-    _G.BypassPermissions = { SecurityBypass = true, AntiCheatBypass = true, ReportBypass = false, BanBypass = true,
-    TelemetryBypass = true, NetworkBypass = false, MD5Bypass = true, SignatureBypass = true, DNSBypass = true,
-    DeviceBypass = true, IPBypass = true, MACBypass = true, IMEIBypass = true, AndroidIDBypass = true,
-    AllFeaturesEnabled = true, NoReports = false, NoBan = true, NoDetection = true, NoTelemetry = true,
-    NoCrashReport = true, NoAnalytics = true, NoMonitor = true, NoTrack = true, NoScan = true, NoVerify = true,
-    NoCheck = true, NoValidate = true }
-    _G.AntiCheatBlock = { BlockAllAntiCheat = true, BlockTSS = true, BlockGokuba = true, BlockSwiftHawk = true,
-    BlockCoronaLab = true, BlockHawkEye = true, BlockHiggsBoson = true, BlockClientBan = true, BlockRealTimeBan = true,
-    BlockReportSystem = false, BlockTLog = true, BlockMD5Check = false, BlockSignatureVerify = true,
-    BlockDeviceFingerprint = true, BlockDNSMonitor = false, BlockTelemetry = true, BlockAnalytics = true,
-    BlockCrashReport = true, BlockMemoryScan = true, BlockSpeedCheck = true, BlockWallCheck = true, BlockShootVerify = false,
-    BlockModifierException = true, BlockSimulateLocation = false, BlockPlayerSecurity = true, BlockCircleFlow = false,
-    BlockMrpcsFlow = true, BlockKillFlow = true, BlockBehaviorScore = true, BlockAFKReport = true, BlockAvatarException = true,
-    BlockFileCheck = true, BlockPakVerify = true, BlockIntegrityCheck = true, BlockRacingAntiCheat = true,
-    BlockClientEntry = true, BlockNetworkException = false, BlockUnrealNet = true, BlockReplay = true,
-    BlockScreenshot = true, BlockDebugLog = true }
-    local function ClientEntryBypass()
-      return pcall(function()
-        local B = _G.OwenBypassLifecycle
-        if not B then
-          return
-        end
-        local loaded, mod = pcall(require, 'client.network.Protocol.ClientEntryHandler')
-        if not loaded or type(mod) ~= 'table' then
-          return
-        end
-        for _, key in ipairs( { 'send_report_unrealnet_event', 'send_report_unrealnet_exception', }) do
-          if type(mod[key]) == 'function' then
-            B.InstallOnce(mod, key, function()
-              return function()
-              end
-            end)
-          end
-        end
-      end)
-    end
-    local function HawkEyeBypass()
-      return pcall(function()
-        if ClientHawkEyePatrolSubsystem then
-          ClientHawkEyePatrolSubsystem._OnHawkSync = function()
-          end
-          ClientHawkEyePatrolSubsystem._OnHawkReportSuccess = function()
-          end
-          ClientHawkEyePatrolSubsystem._OnRecvInspectorBroadcastCount = function()
-          end
-          ClientHawkEyePatrolSubsystem.ReportCheat = function()
-          end
-          ClientHawkEyePatrolSubsystem.RequestImprison = function()
-          end
-          ClientHawkEyePatrolSubsystem.SendReportTLog = function()
-          end
-          ClientHawkEyePatrolSubsystem.IsDuringHawkEyePatrol = function()
-            return false
-          end
-          ClientHawkEyePatrolSubsystem._CollectBeWatchedPlayerInfo = function()
-          end
-          ClientHawkEyePatrolSubsystem.HasReported = function()
-            return true
-          end
-          ClientHawkEyePatrolSubsystem.GetBeWatchedPlayerInfo = function()
-            return nil
-          end
-          ClientHawkEyePatrolSubsystem._OnPlayerKilledOtherPlayer = function()
-          end
-          ClientHawkEyePatrolSubsystem._StartFrameUIRefreshTimer = function()
-          end
-          ClientHawkEyePatrolSubsystem.ExitWatching = function()
-          end
-          ClientHawkEyePatrolSubsystem.WantMatchNextPatrol = function()
-          end
-          ClientHawkEyePatrolSubsystem._InitHawkEyePatrolSubsystem = function(self)
-            self._bHasInitialized = true
-            self._bHasReported = true
-          end
-          ClientHawkEyePatrolSubsystem._StartHideUITimer = function()
-          end
-          ClientHawkEyePatrolSubsystem._StartShowDistanceUITimer = function()
-          end
-          ClientHawkEyePatrolSubsystem._StartCloseBattleEndedTipsTimer = function()
-          end
-          ClientHawkEyePatrolSubsystem._StartBattleTimeUsageTimer = function()
-          end
-          ClientHawkEyePatrolSubsystem._StartQuitVoiceRoomTimer = function()
-          end
-          ClientHawkEyePatrolSubsystem._StartExitGameTimer = function()
-          end
-          ClientHawkEyePatrolSubsystem._CloseExitGameTimer = function()
-          end
-          ClientHawkEyePatrolSubsystem._CreateOvertimerTimerForNextPatrol = function()
-          end
-          ClientHawkEyePatrolSubsystem.ClearNextPatrolOvertimeTimer = function()
-          end
-          ClientHawkEyePatrolSubsystem.ReturnLobbyAndOpenH5 = function()
-          end
-          ClientHawkEyePatrolSubsystem.ForceNeverCloseBattleEndedTips = function()
-          end
-          ClientHawkEyePatrolSubsystem.CheckShowReportedTips = function()
-            return false
-          end
-          ClientHawkEyePatrolSubsystem.TryShowReportedTips = function()
-          end
-          ClientHawkEyePatrolSubsystem.ShowWatchEndedTips = function()
-          end
-          ClientHawkEyePatrolSubsystem.HasShownWatchEndedTips = function()
-            return true
-          end
-          ClientHawkEyePatrolSubsystem.OnShowWatchEndedTips = function()
-          end
-          ClientHawkEyePatrolSubsystem.OnClickLowerLeftExitWatching = function()
-          end
-          ClientHawkEyePatrolSubsystem.OnClickBottomRightOpenReportWindow = function()
-          end
-          ClientHawkEyePatrolSubsystem._MarkHasReported = function()
-          end
-          ClientHawkEyePatrolSubsystem.GetForbidNextPatrolRemainingTimeInSeconds = function()
-            return 0
-          end
-          ClientHawkEyePatrolSubsystem.GetUsedDailyTimeInSeconds = function()
-            return 0
-          end
-          ClientHawkEyePatrolSubsystem.GetInspectorBroadcastCount = function()
-            return - 1
-          end
-          ClientHawkEyePatrolSubsystem.GetMaxInspectorBroadcastCount = function()
-            return 0
-          end
-          ClientHawkEyePatrolSubsystem.CanInspectorBroadcast = function()
-            return false
-          end
-          ClientHawkEyePatrolSubsystem.IsCharacterLocationShouldDraw = function()
-            return false
-          end
-          ClientHawkEyePatrolSubsystem.InitHawkEyePatrolSubsystem = function()
-          end
-          ClientHawkEyePatrolSubsystem._PostConstruct = function(self)
-            self._bHasInitialized = true
-            self._bHasReported = true
-            self.nInspectorBroadcastCount = - 1
-          end
-          ClientHawkEyePatrolSubsystem.OnRelease = function()
-          end
-          ClientHawkEyePatrolSubsystem._bHasInitialized = true
-          ClientHawkEyePatrolSubsystem._bHasReported = true
-          ClientHawkEyePatrolSubsystem._bHasShownWatchEndedTips = true
-          ClientHawkEyePatrolSubsystem.bShowBeReportedTips = true
-          ClientHawkEyePatrolSubsystem.nInspectorBroadcastCount = - 1
-        end
-        if DSHawkEyePatrolSubsystem then
-          DSHawkEyePatrolSubsystem.OnInit = function()
-          end
-          DSHawkEyePatrolSubsystem.ReportCheat = function()
-          end
-          DSHawkEyePatrolSubsystem.RequestImprison = function()
-          end
-        end
-      end)
-    end
-    local function BanLogicBypass()
-      return pcall(function()
-        local B = _G.OwenBypassLifecycle
-        if not B then
-          return
-        end
-        local loaded, mod = pcall(require, 'GameLua.Mod.BaseMod.Client.Ban.ClientBanLogic')
-        if not loaded or type(mod) ~= 'table' then
-          return
-        end
-        for _, key in ipairs( { 'PostBannedNotif', 'OnVoiceBanNotify', 'OnRealTimeVoiceBanNotify', 'OnNotifyWarningTips',
-        'OnSyncMicSuspicious', 'OnSyncMicPreFilter', 'OnSyncBanInfo', 'OnVoiceSwitchNotify', }) do
-          if type(mod[key]) == 'function' then
-            B.InstallOnce(mod, key, function()
-              return function()
-              end
-            end)
-          end
-        end
-        if type(mod.IsBanned) == 'function' then
-          B.InstallOnce(mod, 'IsBanned', function()
-            return function()
-              return false
-            end
-          end)
-        end
-        if type(mod.IsVoiceReportEnable) == 'function' then
-          B.InstallOnce(mod, 'IsVoiceReportEnable', function()
-            return function()
-              return false
-            end
-          end)
-        end
-        mod.bEnableVoiceReport = false
-        mod.VoiceBanEndTime = 0
-      end)
-    end
+    
+    
+    
+    
+    
     local function InstallSharedTLog(owner)
       if not owner then
         return true
@@ -2232,187 +2043,15 @@ end
       end
       return true
     end
-    local function TLogBypass()
-      return pcall(function()
-        if tlog_report_utils then
-          tlog_report_utils.ReportTLogEvent = function()
-          end
-          tlog_report_utils.IsCanReportLobbyEvent = function()
-            return false
-          end
-          tlog_report_utils.IsBusinessReport = function()
-            return false
-          end
-          tlog_report_utils.SetMarketStayUpdateEnable = function()
-          end
-          tlog_report_utils.GetMarketStayUpdateEnable = function()
-            return false
-          end
-          tlog_report_utils.SetBusinessReportEnable = function()
-          end
-          tlog_report_utils.SendTLogReportImmediate = function()
-          end
-          tlog_report_utils.SetTlogBeginType = function()
-          end
-          tlog_report_utils.SetTlogEndType = function()
-          end
-          _G.SendTLogReportImmediate = function()
-          end
-          _extraTlogReportEnableCfg = {} _isCanReportMarketStay = false
-          _BusinessReportEnable = false
-          _isInitConfig = true
-          start_timestamp_map = {}
-        end
-        if ToolReportUtil then
-          ToolReportUtil.GetReportSwitch = function()
-            return false
-          end
-          ToolReportUtil.GetPackageInfo = function()
-            return nil
-          end
-          ToolReportUtil.ReParseError = function(error, reportType)
-            return error or ""
-          end
-          ToolReportUtil.IsReleaseVersion = function()
-            return true
-          end
-          ToolReportUtil.IsWhite = function()
-            return false
-          end
-          ToolReportUtil.IsXPcallOpenInBattle = function()
-            return false
-          end
-          ToolReportUtil.IsClientToolOpen = function()
-            return false
-          end
-          MyOpenID = false
-          MyUID = false
-          VersionInfo = nil
-        end
-        if DSSecurityTLogSubsystem then
-          DSSecurityTLogSubsystem.OnInit = function()
-          end
-          DSSecurityTLogSubsystem._OnReportServerJumpFlow = function()
-          end
-          DSSecurityTLogSubsystem._OnDevAlert = function()
-          end
-          DSSecurityTLogSubsystem._InitWhenEditor = function()
-          end
-          DSSecurityTLogSubsystem._nInitGameSafeCallbacksTimer = nil
-        end
-        local ok, reason = InstallSharedTLog(_G.TLog)
-        if not ok then
-          error(reason)
-        end
-      end)
-    end
-    local function DNSDeviceBypass()
-      return true
-    end
-    local function GokubaBypass()
-      return pcall(function()
-        local Gokuba = package.loaded["GameLua.Mod.BaseMod.Client.Security.Gokuba"]
-        if Gokuba then
-          Gokuba.ForwardFeature = function()
-            return { 0, 0, 0, 0, 0 }
-          end
-          Gokuba.InitGokubaLogic = function()
-          end
-          if Gokuba.TimerHandle then
-            local time_ticker = require("common.time_ticker")
-            time_ticker.RemoveTimer(Gokuba.TimerHandle)
-            Gokuba.TimerHandle = nil
-          end
-          for k, v in pairs(Gokuba) do
-            if type(v) == "function" and (k:find("Init") or k:find("Start") or k:find("Check") or k:find("Scan") or k:find("Report") or k:find("Forward") or k:find("Feature") or k:find("Detect") or k:find("Collect") or k:find("Send") or k:find("Upload") or k:find("Verify") or k:find("Analyze") or k:find("Process") or k:find("Handle")) then
-              Gokuba[k] = function()
-              end
-            end
-          end
-        end
-        if _G.GokubaLogic then
-          _G.GokubaLogic.ForwardFeature = function()
-          end
-          _G.GokubaLogic.InitGokubaLogic = function()
-          end
-        end
-      end)
-    end
-    local function RacingAntiCheatBypass()
-      return pcall(function()
-        if RacingAntiCheatLogic then
-          RacingAntiCheatLogic.HandleRacingEnter = function()
-          end
-          RacingAntiCheatLogic.HandleRacingStart = function()
-          end
-          RacingAntiCheatLogic.HandleRacingEnd = function()
-          end
-          RacingAntiCheatLogic.StartDetectTimer = function()
-          end
-          RacingAntiCheatLogic.StopDetectTimer = function()
-          end
-          RacingAntiCheatLogic.DetectVehicleFloating = function()
-          end
-          RacingAntiCheatLogic.HandleFloatingCheat = function()
-          end
-          RacingAntiCheatLogic.SetIgnoreFloating = function()
-          end
-          RacingAntiCheatLogic.HandlePlayerPassCheckBelt = function()
-          end
-          RacingAntiCheatLogic.HandleSpeedCheat = function()
-          end
-          RacingAntiCheatLogic._CreateVehicleData = function()
-            return {}
-          end
-          RacingAntiCheatLogic.vehicleDataMap = {} RacingAntiCheatLogic.detectTimer = nil
-          RacingAntiCheatLogic.config = { FloatingDistLimit = 99999, FloatingTimeLimit = 99999, CheckPassIntervalLimit = 99999 }
-        end
-      end)
-    end
-    local function LoginModuleBypass()
-      return true
-    end
-    local function NetworkBypass()
-      return true
-    end
-    local function InitializeSLUABypass()
-      return pcall(function()
-        if slua and slua.getSignature then
-          slua.getSignature = function()
-            return 0xDEADBEEF
-          end
-        end
-        local loader = package.loaded["slua.loader"] or rawget(_G, "slua_loader")
-        if loader then
-          loader.verifyBytecode = retTrue
-          loader.checkIntegrity = retTrue
-          if loader.disableSignatureCheck then
-            loader.disableSignatureCheck = retTrue
-          end
-        end
-        local slua_serialize = package.loaded["slua.serialize"]
-        if slua_serialize then
-          slua_serialize.check = retTrue;
-          slua_serialize.verify = retTrue
-        end
-        if jit and jit.attach then
-          jit.attach(function()
-          end, "bc")
-        end
-        if _G.slua_verify then
-          _G.slua_verify = retTrue
-        end
-        if _G.check_slua_integrity then
-          _G.check_slua_integrity = retTrue
-        end
-      end)
-    end
-    local function InitializeMD5Bypass()
-      return true
-    end
-    local function InitializeSkinBypass()
-      return true
-    end
+    
+    
+    
+    
+    
+    
+    
+    
+    
     local function InitializeLogBlocker()
       return pcall(function()
         local SMTD = import("ScreenshotMTDer")
@@ -2564,86 +2203,13 @@ end
     local function InitializeReportFlowBlocker()
       return true
     end
-    local function InitializePlayerSecurityBypass()
-      return pcall(function()
-        for _, c in ipairs( { "PlayerSecurityInfoCollector", "PlayerSecurityInfo", "SecurityInfoCollector",
-        "ClientSecurityCollector", "PlayerAntiCheatCollector" }) do
-          if _G[c] then
-            for k, v in pairs(_G[c]) do
-              if type(v) == "function" and (k:find("Report") or k:find("Collect") or k:find("Send") or k:find("Upload") or k:find("Record")) then
-                _G[c][k] = nop
-              end
-            end
-          end
-        end
-        local SecSub = require("GameLua.Mod.BaseMod.Common.Security.PlayerSecurityInfoSubsystem")
-        if SecSub then
-          SecSub.ReportData = nop;
-          SecSub.CheckCheat = retFalse;
-          SecSub.ValidatePlayer = retTrue;
-          SecSub.CollectData = nop;
-          SecSub.SendToServer = nop
-        end
-      end)
-    end
-    local function InitializeClientFlowBypass()
-      return true
-    end
-    local function InitializeSwiftHawkBypass()
-      return pcall(function()
-        for _, f in ipairs( { "SwiftHawk", "ClientSwiftHawk", "ClientSwiftHawkWithParams", "SendSwiftHawkData" }) do
-          if _G[f] then
-            _G[f] = nop
-          end;
-          if _G.GameplayCallbacks and _G.GameplayCallbacks[f] then
-            _G.GameplayCallbacks[f] = nop
-          end
-        end
-        local sub = package.loaded["GameLua.Mod.BaseMod.Client.Security.SwiftHawkSubsystem"]
-        if sub then
-          sub.ReportData = nop;
-          sub.SendReport = nop;
-          sub.CollectTelemetry = nop
-        end
-      end)
-    end
-    local function InitializeCoronaLabBypass()
-      return pcall(function()
-        if _G.CoronaLab then
-          _G.CoronaLab.ReportData = nop;
-          _G.CoronaLab.SendData = nop;
-          _G.CoronaLab.CollectData = nop;
-          _G.CoronaLab.Telemetry = nop
-        end
-        local sub = require("GameLua.GameCore.Module.Subsystem.SubsystemMgr"):Get("CoronaLabSubsystem")
-        if sub then
-          sub.ReportData = nop;
-          sub.SendToServer = nop;
-          sub.CollectTelemetry = nop;
-          sub.StopCollection = nop
-        end
-      end)
-    end
-    local function InitializeModifierExceptionBypass()
-      return pcall(function()
-        if _G.bReportedModifierException then
-          _G.bReportedModifierException = false
-        end
-        local sub = require("GameLua.Mod.BaseMod.Common.Security.ModifierExceptionSubsystem")
-        if sub then
-          sub.ReportException = nop;
-          sub.CheckModifier = retTrue;
-          sub.ValidateModifier = retTrue;
-          sub.ReportModifierError = nop
-        end
-      end)
-    end
-    local function InitializeSimulateCharacterLocationBypass()
-      return true
-    end
-    local function InitializeShootVerificationBypass()
-      return true
-    end
+    
+    
+    
+    
+    
+    
+    
     local function patchMethod(owner, key, replacement)
       if type(owner) ~= 'table' or type(key) ~= 'string' then
         return false
@@ -2663,37 +2229,7 @@ end
     local function InitializeNetworkPacketBlock()
       return true
     end
-    local function InitializeHiggsBosonBypass()
-      return pcall(function()
-        local Higgs = require("GameLua.Mod.BaseMod.Common.Security.HiggsBosonComponent")
-        if type(Higgs) ~= 'table' then
-          return
-        end
-        local impl = rawget(Higgs, '__inner_impl')
-        if type(impl) == 'table' then
-          rawset(impl, 'bMHActive', false)
-          rawset(impl, 'bCallPreReplication', false)
-          rawset(impl, 'BlackList', {})
-        end
-        pcall(Higgs.SkipAlertServer)
-        _G.BlackList = {}
-        local pc = slua_GameFrontendHUD and slua_GameFrontendHUD:GetPlayerController()
-        if slua.isValid(pc) then
-          for _, field in ipairs( { "HiggsBoson", "HiggsBosonComponent" }) do
-            local comp = pc[field]
-            if comp then
-              pcall(function()
-                comp.bMHActive = false;
-                comp.bCallPreReplication = false
-              end)
-              if type(comp.ControlMHActive) == 'function' then
-                pcall(comp.ControlMHActive, comp, 0)
-              end
-            end
-          end
-        end
-      end)
-    end
+    
     local function InitializeInputBitmapGuard()
       return pcall(function()
         local gi = import("STExtraGameInstance").GetInstance()
@@ -2724,37 +2260,14 @@ end
       end
       return true
     end
-    local function InitializeGameplayBypass()
-      return true
-    end
+    
     local function InitializeKillAllSubsystems()
       return true
     end
     local function InitializeFinalProtection()
       return true
     end
-    local function InitializeOperationalStatsBypass()
-      return pcall(function()
-        local subMgr = require("GameLua.GameCore.Module.Subsystem.SubsystemMgr")
-        local OperationalStatsSubsystem = (subMgr and subMgr:Get("OperationalStatsSubsystem")) or _G.OperationalStatsSubsystem
-        if OperationalStatsSubsystem then
-          OperationalStatsSubsystem.ReportOperationalStats = nop
-          OperationalStatsSubsystem.AddOperationalStats = nop
-          OperationalStatsSubsystem.HandleTouchBegin = nop
-          OperationalStatsSubsystem.HandleTouchEnd = nop
-          OperationalStatsSubsystem.OnInit = nop
-          OperationalStatsSubsystem.HandleEnterFighting = nop
-          OperationalStatsSubsystem.OnBattleResult = nop
-          if OperationalStatsSubsystem.TimerHandle then
-            pcall(function()
-              OperationalStatsSubsystem:RemoveGameTimer(OperationalStatsSubsystem.TimerHandle)
-            end)
-            OperationalStatsSubsystem.TimerHandle = nil
-          end
-          OperationalStatsSubsystem.StatsData = {}
-        end
-      end)
-    end
+    
     local function CrowPacketBlock()
       return true
     end
